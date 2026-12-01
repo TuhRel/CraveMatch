@@ -1,0 +1,451 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		128A51A26B02DFA5282F7C55 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D6D425B20907AB2E5CFA18 /* Models.swift */; };
+		29A162594808413160D8CA3D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1E6EFC5CFC30D94B86C2421 /* Assets.xcassets */; };
+		365217AEF2646572BC3A326E /* IngredientQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64B9713CF0C435C9521C6BB /* IngredientQuestionView.swift */; };
+		368399357D6D09A2650FF8FD /* MealDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1261C96F644464B7AD0096 /* MealDetailView.swift */; };
+		496FDAA3945289A88ED5AF6A /* MealData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 059789EA077C5CD201491BD3 /* MealData.swift */; };
+		55BAFEF6B3F041A8F9ADD9C2 /* CraveMatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7B107C5356DF33580C7C1B /* CraveMatchApp.swift */; };
+		825B1F6B219D461201CE8854 /* ChoiceQuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3925911A10D457FEE159C626 /* ChoiceQuestionView.swift */; };
+		B7297F067BE1053FC877568F /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AE9ECF1C3C33D447D41770B /* ResultsView.swift */; };
+		C41DF3066E67E8751CD929F6 /* CraveMatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDFF5A7002BFD093FE528F0 /* CraveMatchUITests.swift */; };
+		D7B935B666ED94699DB64AD7 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEBCB263D0CA4B617E3A5637 /* HomeView.swift */; };
+		F09D78091CE162479562B2FC /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EB8A81A8E2371F3DAEEE834 /* QuizView.swift */; };
+		F25716E19E6BF5BAA5273880 /* MealMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C4FFAB02EF030A0EC08CA4 /* MealMatcher.swift */; };
+		FD60D667397A4DF55428F7AA /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 283C8F81AD82D3C0D163B496 /* Theme.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E6FFA4C9016FE8C4B8067D9F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E67A20A826CC01C00D6318E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ED6106300B75D3B4EE64E453;
+			remoteInfo = CraveMatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03C4FFAB02EF030A0EC08CA4 /* MealMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealMatcher.swift; sourceTree = "<group>"; };
+		059789EA077C5CD201491BD3 /* MealData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealData.swift; sourceTree = "<group>"; };
+		0D1261C96F644464B7AD0096 /* MealDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealDetailView.swift; sourceTree = "<group>"; };
+		283C8F81AD82D3C0D163B496 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		3925911A10D457FEE159C626 /* ChoiceQuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceQuestionView.swift; sourceTree = "<group>"; };
+		42D6D425B20907AB2E5CFA18 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		4AE9ECF1C3C33D447D41770B /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		4EDFF5A7002BFD093FE528F0 /* CraveMatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraveMatchUITests.swift; sourceTree = "<group>"; };
+		5F7B107C5356DF33580C7C1B /* CraveMatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CraveMatchApp.swift; sourceTree = "<group>"; };
+		7EB8A81A8E2371F3DAEEE834 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		AA90E9C78C9C7024C906ED5A /* CraveMatchUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CraveMatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1E6EFC5CFC30D94B86C2421 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C1269A5C6335B1CDE3A173AE /* CraveMatch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CraveMatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F64B9713CF0C435C9521C6BB /* IngredientQuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientQuestionView.swift; sourceTree = "<group>"; };
+		FEBCB263D0CA4B617E3A5637 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2AF5F0CAB6D17D37286BAE15 = {
+			isa = PBXGroup;
+			children = (
+				FA035E90385A2DF435A6E4F9 /* CraveMatch */,
+				8866FA0B0BEC6A01D4B9C532 /* CraveMatchUITests */,
+				2BDD92E63190F603BC47ADFB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2BDD92E63190F603BC47ADFB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C1269A5C6335B1CDE3A173AE /* CraveMatch.app */,
+				AA90E9C78C9C7024C906ED5A /* CraveMatchUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8866FA0B0BEC6A01D4B9C532 /* CraveMatchUITests */ = {
+			isa = PBXGroup;
+			children = (
+				4EDFF5A7002BFD093FE528F0 /* CraveMatchUITests.swift */,
+			);
+			path = CraveMatchUITests;
+			sourceTree = "<group>";
+		};
+		FA035E90385A2DF435A6E4F9 /* CraveMatch */ = {
+			isa = PBXGroup;
+			children = (
+				B1E6EFC5CFC30D94B86C2421 /* Assets.xcassets */,
+				3925911A10D457FEE159C626 /* ChoiceQuestionView.swift */,
+				5F7B107C5356DF33580C7C1B /* CraveMatchApp.swift */,
+				FEBCB263D0CA4B617E3A5637 /* HomeView.swift */,
+				F64B9713CF0C435C9521C6BB /* IngredientQuestionView.swift */,
+				059789EA077C5CD201491BD3 /* MealData.swift */,
+				0D1261C96F644464B7AD0096 /* MealDetailView.swift */,
+				03C4FFAB02EF030A0EC08CA4 /* MealMatcher.swift */,
+				42D6D425B20907AB2E5CFA18 /* Models.swift */,
+				7EB8A81A8E2371F3DAEEE834 /* QuizView.swift */,
+				4AE9ECF1C3C33D447D41770B /* ResultsView.swift */,
+				283C8F81AD82D3C0D163B496 /* Theme.swift */,
+			);
+			path = CraveMatch;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7DA5C897EA894A5633D33E6D /* CraveMatchUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 263ADFE01081A49F1E513EB3 /* Build configuration list for PBXNativeTarget "CraveMatchUITests" */;
+			buildPhases = (
+				3DE243AF411717DD2BB32521 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBB4F745F7D7B1A284A08A87 /* PBXTargetDependency */,
+			);
+			name = CraveMatchUITests;
+			packageProductDependencies = (
+			);
+			productName = CraveMatchUITests;
+			productReference = AA90E9C78C9C7024C906ED5A /* CraveMatchUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		ED6106300B75D3B4EE64E453 /* CraveMatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A6FDA6ACF12A78FA295E3F9 /* Build configuration list for PBXNativeTarget "CraveMatch" */;
+			buildPhases = (
+				12CCC8001BCE66E9A3A5BA31 /* Sources */,
+				4112938364841EB76DC83490 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CraveMatch;
+			packageProductDependencies = (
+			);
+			productName = CraveMatch;
+			productReference = C1269A5C6335B1CDE3A173AE /* CraveMatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E67A20A826CC01C00D6318E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					7DA5C897EA894A5633D33E6D = {
+						TestTargetID = ED6106300B75D3B4EE64E453;
+					};
+				};
+			};
+			buildConfigurationList = AF19842339E100D06E94CD52 /* Build configuration list for PBXProject "CraveMatch" */;
+			compatibilityVersion = "Xcode 15.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2AF5F0CAB6D17D37286BAE15;
+			minimizedProjectReferenceProxies = 1;
+			productRefGroup = 2BDD92E63190F603BC47ADFB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ED6106300B75D3B4EE64E453 /* CraveMatch */,
+				7DA5C897EA894A5633D33E6D /* CraveMatchUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4112938364841EB76DC83490 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29A162594808413160D8CA3D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		12CCC8001BCE66E9A3A5BA31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				825B1F6B219D461201CE8854 /* ChoiceQuestionView.swift in Sources */,
+				55BAFEF6B3F041A8F9ADD9C2 /* CraveMatchApp.swift in Sources */,
+				D7B935B666ED94699DB64AD7 /* HomeView.swift in Sources */,
+				365217AEF2646572BC3A326E /* IngredientQuestionView.swift in Sources */,
+				496FDAA3945289A88ED5AF6A /* MealData.swift in Sources */,
+				368399357D6D09A2650FF8FD /* MealDetailView.swift in Sources */,
+				F25716E19E6BF5BAA5273880 /* MealMatcher.swift in Sources */,
+				128A51A26B02DFA5282F7C55 /* Models.swift in Sources */,
+				F09D78091CE162479562B2FC /* QuizView.swift in Sources */,
+				B7297F067BE1053FC877568F /* ResultsView.swift in Sources */,
+				FD60D667397A4DF55428F7AA /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3DE243AF411717DD2BB32521 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C41DF3066E67E8751CD929F6 /* CraveMatchUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DBB4F745F7D7B1A284A08A87 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ED6106300B75D3B4EE64E453 /* CraveMatch */;
+			targetProxy = E6FFA4C9016FE8C4B8067D9F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1E0E1D3CF3B7FAE7AA51D973 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.cravematch;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		244F038A588795A8E173FD2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.cravematch.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CraveMatch;
+			};
+			name = Release;
+		};
+		593755FE871758C65C5824EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		850D2F477DC1C8D00FEEF5C7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.cravematch.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CraveMatch;
+			};
+			name = Debug;
+		};
+		B02DEFAABDE7102CF447D44C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E63CF99427EC7D4297B4ACA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.cravematch;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A6FDA6ACF12A78FA295E3F9 /* Build configuration list for PBXNativeTarget "CraveMatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E63CF99427EC7D4297B4ACA6 /* Debug */,
+				1E0E1D3CF3B7FAE7AA51D973 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		263ADFE01081A49F1E513EB3 /* Build configuration list for PBXNativeTarget "CraveMatchUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				850D2F477DC1C8D00FEEF5C7 /* Debug */,
+				244F038A588795A8E173FD2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF19842339E100D06E94CD52 /* Build configuration list for PBXProject "CraveMatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B02DEFAABDE7102CF447D44C /* Debug */,
+				593755FE871758C65C5824EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6E67A20A826CC01C00D6318E /* Project object */;
+}

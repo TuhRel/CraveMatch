@@ -1,0 +1,107 @@
+# Builds the committed Xcode project, tests it in iPhone simulators, and saves
+# the screenshots, a video and a simulator build.
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.size }} iPhone, ${{ matrix.appearance }} mode)
+    runs-on: macos-26
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - size: large
+            appearance: light
+          - size: small
+            appearance: dark
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Test the matching code
+        run: |
+          xcodebuild -version
+          swiftc CraveMatch/Models.swift CraveMatch/MealData.swift \
+            CraveMatch/MealMatcher.swift LogicTests/main.swift \
+            -o "$RUNNER_TEMP/LogicTests"
+          "$RUNNER_TEMP/LogicTests"
+
+      - name: Start the simulator
+        run: |
+          UDID=$(python3 .github/scripts/pick_simulator.py ${{ matrix.size }})
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID"
+          xcrun simctl ui "$UDID" appearance ${{ matrix.appearance }}
+
+      - name: Build the app and tests
+        run: |
+          xcodebuild build-for-testing \
+            -project CraveMatch.xcodeproj \
+            -scheme CraveMatch \
+            -destination "id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Run the simulator tests
+        run: |
+          mkdir -p output
+          xcodebuild test-without-building \
+            -project CraveMatch.xcodeproj \
+            -scheme CraveMatch \
+            -destination "id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/Results.xcresult"
+
+      - name: Save the screenshots
+        if: always()
+        run: python3 .github/scripts/export_screenshots.py "$RUNNER_TEMP/Results.xcresult" output/screenshots
+
+      - name: Record the main demo
+        if: matrix.size == 'large'
+        run: |
+          xcrun simctl io "$UDID" recordVideo --codec=h264 output/demo.mp4 &
+          RECORDER=$!
+          sleep 3
+          STATUS=0
+          xcodebuild test-without-building \
+            -project CraveMatch.xcodeproj \
+            -scheme CraveMatch \
+            -destination "id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -parallel-testing-enabled NO \
+            -only-testing:CraveMatchUITests/CraveMatchUITests/testQuizSaveAndRetake || STATUS=$?
+          kill -INT "$RECORDER"
+          wait "$RECORDER" || true
+          test -s output/demo.mp4
+          exit "$STATUS"
+
+      - name: Save the simulator build
+        if: matrix.size == 'large'
+        run: |
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/CraveMatch.app"
+          ditto -c -k --keepParent "$APP" output/CraveMatch-simulator.zip
+
+      - name: Zip the test results
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/Results.xcresult" ]; then
+            ditto -c -k --keepParent "$RUNNER_TEMP/Results.xcresult" output/Results.xcresult.zip
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.size }}-${{ matrix.appearance }}
+          path: output
