@@ -78,7 +78,7 @@ func runLogicTests() -> Int {
     check("Spaces only count as blank", blank?.points, 90)
     check("A blank ingredient leaves 90 points possible", blank?.possiblePoints, 90)
     check("A blank ingredient shows no message",
-          MealMatcher.findMatches(for: answers(.spicy, .crunchy, .hot, .hearty, "  ")).ingredientNotFound, nil)
+          MealMatcher.findMatches(for: answers(.spicy, .crunchy, .hot, .hearty, " \n ")).ingredientNotFound, nil)
     check("A found ingredient shows no message",
           MealMatcher.findMatches(for: answers(.spicy, .crunchy, .hot, .hearty, "cheese")).ingredientNotFound, nil)
     check("The not-found message uses the trimmed text",
@@ -91,7 +91,10 @@ func runLogicTests() -> Int {
 
     check("Every matching answer is listed as a reason",
           scoreTestMeal(answers(.spicy, .crunchy, .hot, .hearty, " berries "))?.reasons,
-          ["Spicy", "Crunchy", "Hot", "Hearty", "Contains berries"])
+          ["Spicy", "Crunchy", "Hot", "Hearty", "Contains blueberries"])
+    let appleMatches = MealMatcher.findMatches(for: answers(.sweet, .crunchy, .hot, .hearty, "apple")).matches
+    check("\"apple\" matches pineapple, and the reason says pineapple",
+          appleMatches.first?.reasons.last, "Contains pineapple")
     check("A near match for filling says so",
           scoreTestMeal(answers(.spicy, .creamy, .hot, .medium))?.reasons,
           ["Spicy", "Hot", "Close to Medium"])

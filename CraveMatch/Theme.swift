@@ -7,7 +7,7 @@ extension Color {
     /// Button background. It stays dark enough for white text in light and dark mode.
     static let craveButton = Color(red: 0.80, green: 0.27, blue: 0.08)
 
-    /// Top of the Home screen's gradient. It fades into the system background.
+    /// Top of the Home screen's gradient. It fades into the grouped system background.
     static let craveGlow = Color.orange.opacity(0.35)
 }
 

@@ -43,6 +43,7 @@ struct QuizView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(currentStep == 1)
+                .accessibilityHint("Goes to the previous question")
                 .accessibilityIdentifier("previousQuestion")
 
                 if currentStep < totalSteps {

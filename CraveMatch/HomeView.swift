@@ -10,41 +10,50 @@ struct HomeView: View {
     @State private var savedMeals: [Meal] = []
 
     var body: some View {
-        // This is the app's only NavigationStack. Every NavigationLink uses it.
+        // Outside of previews, this is the app's only NavigationStack.
+        // Every NavigationLink uses it.
         NavigationStack {
             ZStack {
-                LinearGradient(colors: [.craveGlow, Color(.systemBackground)],
+                // The grouped background is light gray in light mode,
+                // so the white saved meals card stands out.
+                LinearGradient(colors: [.craveGlow, Color(.systemGroupedBackground)],
                                startPoint: .top,
                                endPoint: .center)
                     .ignoresSafeArea()
 
-                VStack(spacing: 16) {
-                    Image(systemName: "fork.knife.circle.fill")
-                        .font(.system(size: 72))
-                        .foregroundStyle(Color.accentColor)
-                        .accessibilityHidden(true)
+                VStack(spacing: 0) {
+                    header
+                        .padding()
 
-                    Text("CraveMatch")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .accessibilityIdentifier("homeTitle")
-
-                    Text("Tell us what you're craving and we'll find your closest meal matches.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-
-                    NavigationLink("Start Quiz") {
-                        // $savedMeals passes a binding, not a copy.
-                        QuizView(savedMeals: $savedMeals)
-                    }
-                    .buttonStyle(PrimaryButtonStyle())
-                    .accessibilityIdentifier("startQuiz")
-
+                    // The list adds its own side padding.
                     savedMealsList
                 }
-                .padding()
             }
+        }
+    }
+
+    private var header: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "fork.knife.circle.fill")
+                .font(.system(size: 72))
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+
+            Text("CraveMatch")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .accessibilityIdentifier("homeTitle")
+
+            Text("Tell us what you're craving and we'll find your closest meal matches.")
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+
+            NavigationLink("Start Quiz") {
+                // $savedMeals passes a binding, not a copy.
+                QuizView(savedMeals: $savedMeals)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .accessibilityIdentifier("startQuiz")
         }
     }
 

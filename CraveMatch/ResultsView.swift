@@ -77,7 +77,7 @@ struct MatchRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(match.meal.name)
                     .font(.headline)
-                Text(match.reasons.joined(separator: " • "))
+                Text(match.reasons.joined(separator: ", "))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

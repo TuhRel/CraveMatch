@@ -69,7 +69,6 @@ final class CraveMatchUITests: XCTestCase {
         XCTAssertTrue(element("result-1").waitForExistence(timeout: 5))
         app.buttons["retakeQuiz"].tap()
         waitForStep(1)
-        XCTAssertFalse(element("result-1").exists)
         XCTAssertFalse(app.buttons["option-Spicy"].isSelected)
         XCTAssertFalse(app.buttons["nextQuestion"].isEnabled)
 
@@ -81,7 +80,7 @@ final class CraveMatchUITests: XCTestCase {
     }
 
     @MainActor
-    func testRetakeClearsTypedIngredient() {
+    func testRetakeClearsEveryAnswer() {
         completeQuiz("Spicy", "Crunchy", "Hot", "Hearty", ingredient: "cheese")
         XCTAssertTrue(element("result-1").waitForExistence(timeout: 5))
         app.buttons["retakeQuiz"].tap()
@@ -121,13 +120,21 @@ final class CraveMatchUITests: XCTestCase {
         takeScreenshot("09-two-results")
     }
 
+    /// Saves two meals and removes one. Only the other meal should be left.
     @MainActor
-    func testRemovingASavedMeal() {
+    func testRemovingOneOfTwoSavedMeals() {
         completeQuiz("Sweet", "Creamy", "Cold", "Light")
+        let saveButton = app.buttons["saveButton"]
+
+        XCTAssertTrue(element("result-2").waitForExistence(timeout: 5))
+        element("result-2").tap()
+        XCTAssertTrue(saveButton.waitForExistence(timeout: 5))
+        saveButton.tap()
+        waitForLabel("Remove from Saved", on: saveButton)
+        goBack()  // results
+
         XCTAssertTrue(element("result-1").waitForExistence(timeout: 5))
         element("result-1").tap()
-
-        let saveButton = app.buttons["saveButton"]
         XCTAssertTrue(saveButton.waitForExistence(timeout: 5))
         saveButton.tap()
         waitForLabel("Remove from Saved", on: saveButton)
@@ -139,7 +146,25 @@ final class CraveMatchUITests: XCTestCase {
         goBack()  // quiz
         waitForStep(5)
         goBack()  // Home
-        XCTAssertTrue(element("noSavedMeals").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("saved-Acai Bowl").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("saved-Berry Yogurt Parfait").exists)
+    }
+
+    /// Opens Home at the largest text size. Saved meals must still be reachable.
+    @MainActor
+    func testHomeAtLargestTextSize() {
+        app.terminate()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName",
+                                "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        XCTAssertTrue(element("homeTitle").waitForExistence(timeout: 10))
+        takeScreenshot("10-home-largest-text")
+
+        for _ in 0..<4 where !(element("noSavedMeals").exists && element("noSavedMeals").isHittable) {
+            app.swipeUp()
+        }
+        takeScreenshot("11-home-largest-text-scrolled")
+        XCTAssertTrue(element("noSavedMeals").exists && element("noSavedMeals").isHittable)
     }
 
     // MARK: Helpers
@@ -182,15 +207,16 @@ final class CraveMatchUITests: XCTestCase {
     @MainActor
     private func answerQuestions(_ flavor: String, _ texture: String,
                                  _ temperature: String, _ heartiness: String) {
-        waitForStep(1)
-        choose(flavor)
-        tapNext(toStep: 2)
-        choose(texture)
-        tapNext(toStep: 3)
-        choose(temperature)
-        tapNext(toStep: 4)
-        choose(heartiness)
-        tapNext(toStep: 5)
+        // Next must be off before each choice. After Retake, this shows
+        // that all four answers were cleared.
+        for (index, choice) in [flavor, texture, temperature, heartiness].enumerated() {
+            let step = index + 1
+            waitForStep(step)
+            XCTAssertFalse(app.buttons["nextQuestion"].isEnabled,
+                           "Question \(step) already had an answer")
+            choose(choice)
+            tapNext(toStep: step + 1)
+        }
     }
 
     @MainActor

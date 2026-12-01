@@ -33,7 +33,7 @@ enum MealMatcher {
         }
 
         let ingredient = answers.ingredient.trimmingCharacters(in: .whitespacesAndNewlines)
-        let ingredientFound = meals.contains { contains(ingredient, in: $0) }
+        let ingredientFound = meals.contains { matchingIngredient(for: ingredient, in: $0) != nil }
 
         let ranked = meals
             .map { score($0, for: answers, ingredient: ingredient, countIngredient: ingredientFound) }
@@ -48,7 +48,7 @@ enum MealMatcher {
         var matches = Array(ranked.prefix(2))
         if ranked.count > 2 {
             let third = ranked[2]
-            // Comparing whole numbers avoids rounding a 69.5% match up to 70%.
+            // Compare the exact score, not the rounded percentage.
             if third.points * 100 >= third.possiblePoints * thirdMealMinimumPercent {
                 matches.append(third)
             }
@@ -93,9 +93,11 @@ enum MealMatcher {
         var possiblePoints = flavorPoints + texturePoints + temperaturePoints + heartinessPoints
         if countIngredient {
             possiblePoints += ingredientPoints
-            if contains(ingredient, in: meal) {
+            if let match = matchingIngredient(for: ingredient, in: meal) {
                 points += ingredientPoints
-                reasons.append("Contains \(ingredient.lowercased())")
+                // Show the meal's ingredient, not the typed text. "apple" also
+                // matches "pineapple", so the reason needs to say "pineapple".
+                reasons.append("Contains \(match.lowercased())")
             }
         }
 
@@ -103,11 +105,12 @@ enum MealMatcher {
                          possiblePoints: possiblePoints, reasons: reasons)
     }
 
+    /// Returns the meal's first ingredient that matches the typed text, or nil if none do.
     /// Ignores upper/lower case and allows partial matches ("berries" finds "blueberries").
     /// Blank text never matches.
-    private static func contains(_ ingredient: String, in meal: Meal) -> Bool {
+    private static func matchingIngredient(for ingredient: String, in meal: Meal) -> String? {
         let searchText = ingredient.lowercased()
-        guard !searchText.isEmpty else { return false }
-        return meal.ingredients.contains { $0.lowercased().contains(searchText) }
+        guard !searchText.isEmpty else { return nil }
+        return meal.ingredients.first { $0.lowercased().contains(searchText) }
     }
 }

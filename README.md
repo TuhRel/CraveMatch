@@ -14,7 +14,7 @@ The ingredient question **doesn't filter out allergens**. Don't use this app to 
 
 ## Run the app
 
-1. Open `CraveMatch.xcodeproj` in Xcode. The app needs iOS 17 or later.
+1. Open `CraveMatch.xcodeproj` in Xcode. The minimum version is iOS 17. The simulator tests use the newest iOS version on GitHub's cloud Mac, so iOS 17 itself hasn't been tested.
 2. Choose the **CraveMatch** scheme and an iPhone simulator.
 3. Press **Run** (Command-R).
 
@@ -30,7 +30,7 @@ To run the simulator tests, press Command-U.
 | Filling level | 20 for an exact match, 10 if one level away |
 | Contains the ingredient | 10 |
 
-The percentage is the points earned divided by the points possible. The ingredient only counts if at least one meal contains it. The top two meals are always shown, and a third is added if it scores at least 70%. Ties are in alphabetical order.
+The percentage is the points earned divided by the points possible. The ingredient only counts if at least one meal contains it. Partial words also match, so "apple" finds "pineapple". The reason shows the meal's actual ingredient. The top two meals are always shown, and a third is added if it scores at least 70%. Ties are in alphabetical order.
 
 ## How the screens share data
 
@@ -40,7 +40,7 @@ The percentage is the points earned divided by the points possible. The ingredie
 | `answers` | `QuizView` | `ResultsView` gets all the answers; each question view gets one |
 | `currentStep` | `QuizView` | `ResultsView` |
 
-`HomeView` has the only `NavigationStack`. Each `NavigationLink` opens the next screen: Home → Quiz → Results → Meal Details.
+Outside of previews, `HomeView` has the only `NavigationStack`. Each `NavigationLink` opens the next screen: Home → Quiz → Results → Meal Details.
 
 ## Test the matching code
 
