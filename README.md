@@ -39,6 +39,7 @@ The percentage is the points earned divided by the points possible. The ingredie
 | `savedMeals` | `HomeView` | `QuizView`, `ResultsView`, `MealDetailView` |
 | `answers` | `QuizView` | `ResultsView` gets all the answers; each question view gets one |
 | `currentStep` | `QuizView` | `ResultsView` |
+| `results` | `ResultsView` | Not shared. Calculated when the screen appears. |
 
 Outside of previews, `HomeView` has the only `NavigationStack`. Each `NavigationLink` opens the next screen: Home → Quiz → Results → Meal Details.
 

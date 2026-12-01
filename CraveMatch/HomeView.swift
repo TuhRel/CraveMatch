@@ -22,8 +22,11 @@ struct HomeView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
+                    // The header gets the space it needs first.
+                    // The list uses the rest and can scroll.
                     header
                         .padding()
+                        .layoutPriority(1)
 
                     // The list adds its own side padding.
                     savedMealsList
@@ -47,6 +50,10 @@ struct HomeView: View {
             Text("Tell us what you're craving and we'll find your closest meal matches.")
                 .font(.subheadline)
                 .multilineTextAlignment(.center)
+                // Limit this text's size and let it wrap, so it isn't cut off
+                // and saved meals still fit on small iPhones.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .fixedSize(horizontal: false, vertical: true)
 
             NavigationLink("Start Quiz") {
                 // $savedMeals passes a binding, not a copy.

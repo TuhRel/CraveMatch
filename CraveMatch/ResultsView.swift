@@ -13,11 +13,10 @@ struct ResultsView: View {
 
     @Environment(\.dismiss) private var dismiss
 
-    // Calculated from the answers instead of stored in @State,
-    // so the results always match the current answers.
-    private var results: MatchResults {
-        MealMatcher.findMatches(for: answers)
-    }
+    // @State: ResultsView owns the results it shows. They're calculated when
+    // the screen appears. Retake Quiz clears the answers, but these results
+    // stay on screen until it closes.
+    @State private var results = MatchResults(matches: [], ingredientNotFound: nil)
 
     var body: some View {
         List {
@@ -52,6 +51,9 @@ struct ResultsView: View {
         }
         .navigationTitle("Your Matches")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            results = MealMatcher.findMatches(for: answers)
+        }
     }
 }
 
